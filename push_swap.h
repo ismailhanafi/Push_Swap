@@ -77,6 +77,7 @@ void	rrb(int *b, int nb);
 void	selection_sort(int *a, int *na, int *b, int *nb);
 void	chunk_sort(int *a, int *na, int *b, int *nb);
 void	radix_sort(int *a, int *na, int *b, int *nb);
+void	small_sort(int *a, int *na, int *b, int *nb);
 
 void	sort(int *a, int *na, int *b, int *nb);
 
