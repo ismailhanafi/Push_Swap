@@ -6,7 +6,7 @@
 /*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:52:17 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/26 14:19:18 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:03:05 by iel-hana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ static void	choose(int algo, int *a, int *b, int n)
 		chunk_sort(a, &n, b, &nb);
 	else if (algo == 3)
 		radix_sort(a, &n, b, &nb);
+	else if (n <= 5)
+		small_sort(a, &n, b, &nb);
 	else
 		sort(a, &n, b, &nb);
 }

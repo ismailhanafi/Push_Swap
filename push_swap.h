@@ -6,7 +6,7 @@
 /*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:08:25 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/26 14:20:10 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:55:52 by iel-hana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,7 @@ typedef enum e_operation
 	op_rr,
 	op_rra,
 	op_rrb,
-	op_rrr,
-	op_count
+	op_rrr
 }	t_operation;
 
 typedef struct s_bench
@@ -51,13 +50,11 @@ typedef struct s_bench
 	int			total;
 }	t_bench;
 
-/* ============Bench============= */
 t_bench	*bench_get(void);
 void	benchmark_init(int *a, int n, t_strategy requested);
 void	benchmark_record(t_operation op);
 void	benchmark_report(void);
 
-/* ============Utils============= */
 int		parsing(char *s, int *a, int *n);
 void	rank(int *a, int *tmp, int n);
 int		is_sorted(int *a, int n);
@@ -65,11 +62,11 @@ int		ft_strcmp(const char *s1, const char *s2);
 int		handle_flag(char *s);
 double	disorder(int *a, int n);
 
-/* ============Operation============= */
 void	push(int *from, int *nfrom, int *to, int *nto);
 void	rotate(int *s, int n);
 void	rev_rotate(int *s, int n);
 
+void	sa(int *a, int na);
 void	pa(int *a, int *na, int *b, int *nb);
 void	pb(int *a, int *na, int *b, int *nb);
 void	ra(int *a, int na);
@@ -77,7 +74,6 @@ void	rb(int *b, int nb);
 void	rra(int *a, int na);
 void	rrb(int *b, int nb);
 
-/* ============Algorithems============= */
 void	selection_sort(int *a, int *na, int *b, int *nb);
 void	chunk_sort(int *a, int *na, int *b, int *nb);
 void	radix_sort(int *a, int *na, int *b, int *nb);

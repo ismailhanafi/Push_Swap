@@ -6,7 +6,7 @@
 /*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:07:17 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/26 13:07:20 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:18:57 by iel-hana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,13 +67,4 @@ void	rev_rotate(int *s, int n)
 		i--;
 	}
 	s[0] = last;
-}
-
-void	pa(int *a, int *na, int *b, int *nb)
-{
-	if (*nb == 0)
-		return ;
-	push(b, nb, a, na);
-	write(1, "pa\n", 3);
-	benchmark_record(op_pa);
 }

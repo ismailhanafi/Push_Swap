@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-/*=================selection_sort=================================*/
 void	selection_sort(int *a, int *na, int *b, int *nb)
 {
 	int	i;
@@ -40,7 +39,6 @@ void	selection_sort(int *a, int *na, int *b, int *nb)
 		pa(a, na, b, nb);
 }
 
-/*=================chunk_sort=================================*/
 static void	push_back(int *a, int *na, int *b, int *nb)
 {
 	int	pos;
@@ -88,7 +86,6 @@ void	chunk_sort(int *a, int *na, int *b, int *nb)
 	push_back(a, na, b, nb);
 }
 
-/*=================radix_sort=====================================*/
 void	radix_sort(int *a, int *na, int *b, int *nb)
 {
 	int	size;
@@ -118,7 +115,6 @@ void	radix_sort(int *a, int *na, int *b, int *nb)
 	}
 }
 
-/*=================main===========================================*/
 void	sort(int *a, int *na, int *b, int *nb)
 {
 	t_strategy	strategy;
