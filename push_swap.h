@@ -6,7 +6,7 @@
 /*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:08:25 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/30 12:55:52 by iel-hana         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:22:07 by iel-hana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,8 @@ void	rrb(int *b, int nb);
 
 void	selection_sort(int *a, int *na, int *b, int *nb);
 void	chunk_sort(int *a, int *na, int *b, int *nb);
-void	radix_sort(int *a, int *na, int *b, int *nb);
 void	small_sort(int *a, int *na, int *b, int *nb);
+void	radix_sort(int *a, int *na, int *b, int *nb);
 
 void	sort(int *a, int *na, int *b, int *nb);
 

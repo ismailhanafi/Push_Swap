@@ -3,68 +3,65 @@
 /*                                                        :::      ::::::::   */
 /*   small_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iel-hana <iel-hana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hes-sofy <hes-sofy>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 12:57:33 by iel-hana          #+#    #+#             */
-/*   Updated: 2026/11/30 13:00:33 by iel-hana         ###   ########.fr       */
+/*   Created: 2026/11/30 15:45:00 by hes-sofy          #+#    #+#             */
+/*   Updated: 2026/11/30 16:40:28 by hes-sofy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	sort_three(int *a, int na)
+static int	find_min_index(int *a, int n)
 {
-	int	x;
-	int	y;
-	int	z;
+	int	i;
+	int	min;
 
-	x = a[0];
-	y = a[1];
-	z = a[2];
-	if (x > y && y < z && x < z)
-		sa(a, na);
-	else if (x > y && y > z)
+	i = 1;
+	min = 0;
+	while (i < n)
 	{
-		sa(a, na);
-		rra(a, na);
+		if (a[i] < a[min])
+			min = i;
+		i++;
 	}
-	else if (x > y)
-		ra(a, na);
-	else if (y > z && x < z)
-	{
-		sa(a, na);
-		ra(a, na);
-	}
-	else if (y > z)
-		rra(a, na);
+	return (min);
 }
 
-static void	push_min(int *a, int *na, int *b, int *nb)
+static void	move_min_to_top(int *a, int n, int min)
 {
-	int	pos;
-
-	pos = 0;
-	while (a[pos] != *nb)
-		pos++;
-	if (pos <= *na / 2)
-		while (pos-- > 0)
-			ra(a, *na);
+	if (min <= n / 2)
+	{
+		while (min > 0)
+		{
+			ra(a, n);
+			min--;
+		}
+	}
 	else
-		while (pos++ < *na)
-			rra(a, *na);
-	pb(a, na, b, nb);
+	{
+		while (min < n)
+		{
+			rra(a, n);
+			min++;
+		}
+	}
 }
 
 void	small_sort(int *a, int *na, int *b, int *nb)
 {
-	if (*na == 2)
-		sa(a, *na);
-	else
+	int	min;
+
+	if (*na < 2)
+		return ;
+	while (*na > 2)
 	{
-		while (*na > 3)
-			push_min(a, na, b, nb);
-		sort_three(a, *na);
-		while (*nb > 0)
-			pa(a, na, b, nb);
+		min = find_min_index(a, *na);
+		move_min_to_top(a, *na, min);
+		pb(a, na, b, nb);
 	}
+	if (a[0] > a[1])
+		ra(a, *na);
+	while (*nb > 0)
+		pa(a, na, b, nb);
 }
