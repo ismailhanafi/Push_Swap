@@ -12,6 +12,28 @@
 
 #include "push_swap.h"
 
+static int	count_num(char **args, int count)
+{
+	int	i;
+	int	j;
+	int	n;
+
+	i = 0;
+	n = 0;
+	while (i < count)
+	{
+		j = 0;
+		while (args[i][j])
+		{
+			if (args[i][j] != ' ' && (j == 0 || args[i][j - 1] == ' '))
+				n++;
+			j++;
+		}
+		i++;
+	}
+	return (n);
+}
+
 static int	all_in_one(int count, char **argv, int *a, int *na)
 {
 	int	i;
@@ -56,11 +78,13 @@ static int	run_it(int algo, int bench, char **args, int count)
 	int	*a;
 	int	*b;
 	int	na;
+	int	n;
 
 	if (count <= 0)
 		return (0);
-	a = malloc(count * sizeof(int));
-	b = malloc(count * sizeof(int));
+	n = count_num(args, count);
+	a = malloc(n * sizeof(int));
+	b = malloc(n * sizeof(int));
 	na = 0;
 	if (!a || !b || !all_in_one(count, args, a, &na))
 		return (fail(a, b));

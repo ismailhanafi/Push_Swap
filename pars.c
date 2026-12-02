@@ -60,12 +60,15 @@ int	parsing(char *s, int *a, int *n)
 
 	while (*s == ' ')
 		s++;
-	if (!read_num(&s, &num) || !antidup(a, *n, num))
+	if (!*s)
 		return (0);
-	while (*s == ' ')
-		s++;
-	if (*s)
-		return (0);
-	a[(*n)++] = num;
+	while (*s)
+	{
+		if (!read_num(&s, &num) || !antidup(a, *n, num))
+			return (0);
+		a[(*n)++] = num;
+		while (*s == ' ')
+			s++;
+	}
 	return (1);
 }
